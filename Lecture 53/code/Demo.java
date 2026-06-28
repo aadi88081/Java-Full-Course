@@ -41,3 +41,48 @@ class Resource {
        }
     }
 }
+
+
+// Lock lock = new ReentrantLock();
+// ReentrantLock lock = new ReentrantLock();
+
+// ==========>> Case 1 <<========
+// Lock lock = new ReentrantLock();
+//       Lock
+//         │
+//         ▼
+//   ReentrantLock Object
+
+// Accessible methods:
+// lock()
+// unlock()
+// tryLock()
+// newCondition()
+// ...
+    
+// ==========>> Case 2 <<========
+// ReentrantLock lock = new ReentrantLock();
+//    ReentrantLock
+//          │
+//          ▼
+//    ReentrantLock Object
+
+// Accessible methods:
+// lock()
+// unlock()
+// tryLock()
+// newCondition()
+// ...
+// +
+// getHoldCount()
+// isLocked()
+// hasQueuedThreads()
+// getQueueLength()
+// isHeldByCurrentThread()
+// ...
+
+// Use Lock lock = new ReentrantLock(); by default because it programs to the interface, making the code more flexible 
+// and easier to change. Use ReentrantLock as the reference type only when you need implementation-specific methods like 
+// getHoldCount(), 
+// isLocked(), 
+// or hasQueuedThreads();
